@@ -41,7 +41,7 @@ export function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className={`back-to-top fixed bottom-24 right-8 z-50 w-14 h-14 bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 hover:from-yellow-500 hover:via-yellow-600 hover:to-yellow-700 text-gray-900 rounded-full shadow-lg dark:shadow-yellow-400/30 transition-all duration-300 transform hover:scale-110 hover:shadow-xl ${
+      className={`back-to-top fixed bottom-28 right-4 z-50 w-12 h-12 bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 hover:from-yellow-500 hover:via-yellow-600 hover:to-yellow-700 text-gray-900 rounded-full shadow-lg dark:shadow-yellow-400/30 transition-all duration-300 transform hover:scale-110 hover:shadow-xl ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
       }`}
       style={{

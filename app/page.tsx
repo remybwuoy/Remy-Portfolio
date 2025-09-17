@@ -7,7 +7,7 @@ import { HeroSection } from "@/components/hero-section"
 import { AboutSection } from "@/components/about-section"
 import { SpecializeSection } from "@/components/specialize-section"
 import { ProjectsSection } from "@/components/projects-section"
-import { CustomerReviewsSection } from "@/components/customer-reviews-section"
+// import { CustomerReviewsSection } from "@/components/customer-reviews-section"
 import { FAQSection } from "@/components/faq-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
@@ -55,9 +55,9 @@ export default function Home() {
             <ProjectsSection />
           </section>
 
-          <section id="reviews">
+          {/* <section id="reviews">
             <CustomerReviewsSection />
-          </section>
+          </section> */}
 
           <section id="faq">
             <FAQSection />

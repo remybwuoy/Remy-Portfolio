@@ -7,13 +7,13 @@ const specializations = [
     title: "Front-End Development",
     description:
       "Creating responsive, interactive user interfaces with modern frameworks and best practices for optimal user experience.",
-    technologies: ["React", "Next.js", "TypeScript", "Tailwind"],
+    technologies: ["Reactjs", "Next.js", "TypeScript", "Bootstrap", "Tailwind"],
   },
   {
     title: "WordPress Mastery",
     description:
       "Custom WordPress theme development, plugin creation, and optimization for performance and SEO excellence.",
-    technologies: ["Custom Themes", "Plugins", "Gutenberg", "WooCommerce"],
+    technologies: ["Custom Themes", "SEO", "Elementor", "WooCommerce"],
   },
   {
     title: "Team Player",

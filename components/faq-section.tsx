@@ -8,13 +8,13 @@ const faqs = [
     id: 1,
     question: "What technologies do you specialize in?",
     answer:
-      "I specialize in modern front-end technologies including React, Next.js, TypeScript, Tailwind CSS, Bootstrap CSS and various animation libraries. I also have experience with back-end technologies like Laravel, Node.js and databases.",
+      "I specialize in modern front-end technologies including React, TypeScript, Tailwind CSS, Bootstrap CSS and various animation libraries. I have experience with Wordpress (Ecommerce, , SEO, Mobile Responsiveness and debugging). I also have experience with back-end technologies like PHP and databases.",
   },
   {
     id: 2,
     question: "How long does a typical project take?",
     answer:
-      "Project timelines vary depending on complexity and scope. A simple website might take 2 weeks, CMS takes 4 days, while a complex web application could take 2-4 months. I provide detailed timelines during the initial consultation.",
+      "Project timelines vary depending on complexity and scope. A simple website might take a day, CMS takes 4 days, while a complex web application could take 2-4 months. I provide detailed timelines during the initial consultation.",
   },
   {
     id: 3,

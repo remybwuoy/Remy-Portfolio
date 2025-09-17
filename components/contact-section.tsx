@@ -3,43 +3,23 @@
 import type React from "react"
 
 import { useEffect, useRef, useState } from "react"
-import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-
-const countryCodes = [
-  { code: "+1", country: "US/CA", flag: "🇺🇸" },
-  { code: "+44", country: "UK", flag: "🇬🇧" },
-  { code: "+233", country: "Ghana", flag: "🇬🇭" },
-  { code: "+234", country: "Nigeria", flag: "🇳🇬" },
-  { code: "+27", country: "South Africa", flag: "🇿🇦" },
-  { code: "+49", country: "Germany", flag: "🇩🇪" },
-  { code: "+33", country: "France", flag: "🇫🇷" },
-  { code: "+91", country: "India", flag: "🇮🇳" },
-  { code: "+86", country: "China", flag: "🇨🇳" },
-  { code: "+81", country: "Japan", flag: "🇯🇵" },
-]
-
-const categories = [
-  "Web Development",
-  "E-commerce Development",
-  "WordPress Development",
-  "Mobile App Development",
-  "UI/UX Design",
-  "Consulting",
-  "Other",
-]
+import { Github, Linkedin, Twitter, Send, Loader2, Mail, Phone, MapPin } from "lucide-react"
+import Link from "next/link"
 
 export function ContactSection() {
+  const socialLinks = [
+    { icon: Github, href: "https://github.com/remybwuoy", label: "GitHub" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/fred-awumey-b591741ab", label: "LinkedIn" },
+    { icon: Mail, href: "mailto:fredawumeyfafa@gmail.com", label: "Email" },
+  ]
+
   const sectionRef = useRef<HTMLElement>(null)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    phone: "",
-    countryCode: "+1",
-    category: "",
     message: "",
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -93,9 +73,6 @@ export function ContactSection() {
         setFormData({
           name: "",
           email: "",
-          phone: "",
-          countryCode: "+1",
-          category: "",
           message: "",
         })
       } else {
@@ -124,7 +101,7 @@ export function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Info */}
           <div className="animate-on-scroll opacity-0 translate-y-8">
-            <h3 className="text-2xl font-heading font-bold text-gray-900 dark:text-white mb-8">Get in Touch</h3>
+            <h3 className="text-4xl font-heading font-bold text-gray-900 dark:text-white mb-8">Get in Touch</h3>
 
             <div className="space-y-6">
               <div className="flex items-center space-x-4 group">
@@ -133,7 +110,9 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="font-heading font-semibold text-gray-900 dark:text-white">Email</p>
-                  <p className="font-body text-gray-600 dark:text-gray-400">fred.fafa@example.com</p>
+                  <Link href="mailto:fredawumeyfafa@gmail.com" className="font-body text-gray-400 text-sm group-hover:text-white transition-colors duration-300">
+                    fredawumeyfafa@gmail.com
+                  </Link>
                 </div>
               </div>
 
@@ -143,8 +122,9 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="font-heading font-semibold text-gray-900 dark:text-white">Phone</p>
-                  <p className="font-body text-gray-600 dark:text-gray-400">+1 (555) 123-4567</p>
-                </div>
+                  <Link href={"tel:0249062173"} className="font-body text-gray-400 text-sm group-hover:text-white transition-colors duration-300">
+                    +233 24 906 2173
+                  </Link>                </div>
               </div>
 
               <div className="flex items-center space-x-4 group">
@@ -153,12 +133,30 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="font-heading font-semibold text-gray-900 dark:text-white">Location</p>
-                  <p className="font-body text-gray-600 dark:text-gray-400">San Francisco, CA</p>
+                  <p className="font-body text-gray-600 dark:text-gray-400">Accra, Ghana</p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-12 p-6 bg-white dark:bg-black rounded-2xl shadow-md shadow-yellow-400/20 border border-gray-200 dark:border-gray-800">
+            <div className="my-6 flex space-x-4 bg-white dark:bg-black rounded-2xl p-4 shadow-md shadow-yellow-400/20 border border-gray-200 dark:border-gray-800">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 rounded-full flex items-center justify-center hover:from-yellow-500 hover:via-yellow-600 hover:to-yellow-700 text-gray-900 transition-all duration-300 shadow-lg shadow-yellow-400/30 transform hover:scale-110 hover:animate-pulse"
+                    aria-label={social.label}
+                    style={{
+                      backgroundSize: "200% 200%",
+                      animation: "gradientShift 3s ease infinite",
+                    }}
+                  >
+                    <social.icon size={18} />
+                  </a>
+                ))}
+              </div>
+            {/* <div className="mt-12 p-6 bg-white dark:bg-black rounded-2xl shadow-md shadow-yellow-400/20 border border-gray-200 dark:border-gray-800">
               <h4 className="text-lg font-heading font-semibold text-gray-900 dark:text-white mb-4">
                 Why Work With Me?
               </h4>
@@ -180,7 +178,7 @@ export function ContactSection() {
                   <span>Ongoing support & maintenance</span>
                 </li>
               </ul>
-            </div>
+            </div> */}
           </div>
 
           {/* Contact Form */}
@@ -227,59 +225,6 @@ export function ContactSection() {
                     className="w-full"
                   />
                 </div>
-              </div>
-
-              <div className="mb-6">
-                <label className="block text-sm font-heading font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Phone Number
-                </label>
-                <div className="flex space-x-2">
-                  <Select
-                    value={formData.countryCode}
-                    onValueChange={(value) => handleSelectChange("countryCode", value)}
-                  >
-                    <SelectTrigger className="w-32">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {countryCodes.map((country) => (
-                        <SelectItem key={country.code} value={country.code}>
-                          {country.flag} {country.code}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <Input
-                    name="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    placeholder="(555) 123-4567"
-                    className="flex-1"
-                  />
-                </div>
-              </div>
-
-              <div className="mb-6">
-                <label className="block text-sm font-heading font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Project Category *
-                </label>
-                <Select
-                  value={formData.category}
-                  onValueChange={(value) => handleSelectChange("category", value)}
-                  required
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a category" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {categories.map((category) => (
-                      <SelectItem key={category} value={category}>
-                        {category}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
               </div>
 
               <div className="mb-6">

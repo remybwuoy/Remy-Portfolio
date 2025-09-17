@@ -5,10 +5,9 @@ import Link from "next/link"
 
 export function Footer() {
   const socialLinks = [
-    { icon: Github, href: "https://github.com", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-    { icon: Mail, href: "mailto:fred4dev@gmail.com", label: "Email" },
+    { icon: Github, href: "https://github.com/remybwuoy", label: "GitHub" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/fred-awumey-b591741ab", label: "LinkedIn" },
+    { icon: Mail, href: "mailto:fredawumeyfafa@gmail.com", label: "Email" },
   ]
 
   const quickLinks = [
@@ -95,20 +94,20 @@ export function Footer() {
               <div className="space-y-3">
                 <div className="flex items-center space-x-3 group">
                   <Mail size={16} className="text-yellow-400 group-hover:animate-pulse" />
-                  <Link href="mailto:fred4dev@gmail.com" className="font-body text-gray-400 text-sm group-hover:text-white transition-colors duration-300">
-                    fred4dev@gmail.com
+                  <Link href="mailto:fredawumeyfafa@gmail.com" className="font-body text-gray-400 text-sm group-hover:text-white transition-colors duration-300">
+                    fredawumeyfafa@gmail.com
                   </Link>
                 </div>
                 <div className="flex items-center space-x-3 group">
                   <Phone size={16} className="text-yellow-400 group-hover:animate-pulse" />
-                  <Link href={"tel:0279761912"} className="font-body text-gray-400 text-sm group-hover:text-white transition-colors duration-300">
-                    +233 279 761 912
+                  <Link href={"tel:0249062173"} className="font-body text-gray-400 text-sm group-hover:text-white transition-colors duration-300">
+                    +233 24 906 2173
                   </Link>
                 </div>
                 <div className="flex items-center space-x-3 group">
                   <MapPin size={16} className="text-yellow-400 group-hover:animate-pulse" />
                   <span className="font-body text-gray-400 text-sm group-hover:text-white transition-colors duration-300">
-                    San Francisco, CA
+                    Accra, Ghana
                   </span>
                 </div>
               </div>
